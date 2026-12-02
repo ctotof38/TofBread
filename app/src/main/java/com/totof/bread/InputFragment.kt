@@ -6,6 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.BundleCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.totof.bread.data.Input
@@ -49,6 +51,53 @@ class InputFragment : Fragment(), InputInterface {
         binding.nbDemiPainsSimpleMoule.setText(input.nbDemiPainSimpleMoule.toString())
         binding.nbDemiPainsGraineMoule.setText(input.nbDemiPainGraineMoule.toString())
         binding.levainActuel.setText(input.levainActuel.toString())
+
+        var currentFocusedView: View? = null
+        val editTexts = listOf(
+            binding.nbPainsSimple, binding.nbPainsGraine,
+            binding.nbDemiPainsSimple, binding.nbDemiPainsGraine,
+            binding.nbPainsSimpleMoule, binding.nbPainsGraineMoule,
+            binding.nbDemiPainsSimpleMoule, binding.nbDemiPainsGraineMoule,
+            binding.levainActuel
+        )
+        for (et in editTexts) {
+            et.setOnFocusChangeListener { v, hasFocus ->
+                if (hasFocus) {
+                    currentFocusedView = v
+                    v.post {
+                        binding.scrollView.smoothScrollTo(0, v.top)
+                    }
+                } else {
+                    if (currentFocusedView == v) {
+                        currentFocusedView = null
+                    }
+                }
+            }
+        }
+
+        var wasImeVisible = false
+        ViewCompat.setOnApplyWindowInsetsListener(binding.scrollView) { v, insets ->
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bottomPadding = ime.bottom + bars.bottom
+            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, bottomPadding)
+
+            val isImeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            if (isImeVisible) {
+                currentFocusedView?.let { focused ->
+                    focused.post {
+                        binding.scrollView.smoothScrollTo(0, focused.top)
+                    }
+                }
+            }
+
+            if (wasImeVisible && !isImeVisible) {
+                currentFocusedView = null
+                binding.scrollView.smoothScrollTo(0, 0)
+            }
+            wasImeVisible = isImeVisible
+            insets
+        }
     }
 
     override fun onAttach(context: Context) {
