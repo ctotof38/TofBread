@@ -31,7 +31,7 @@ object Calculator {
             throw NumberFormatException("hydratation trop faible !")
         }
 
-        val nbPain = input.toutNbPainSimple + input.toutNbPainSimpleMoule + input.toutNbPainGraine + input.toutNbPainGraineMoule
+        val nbPain = input.toutNbPainSimple + input.toutNbPainGraine
         if (nbPain <= 0) {
             throw NumberFormatException("quantité de pain 0 !")
         }
@@ -45,8 +45,8 @@ object Calculator {
 
         result.patePourUnPain = oneNormalBread.getTotalPasta(1.0)
 
-        val nbTotalNormalBread = input.toutNbPainSimple + input.toutNbPainSimpleMoule
-        val nbTotalSeedBread = input.toutNbPainGraine + input.toutNbPainGraineMoule
+        val nbTotalNormalBread = input.toutNbPainSimple
+        val nbTotalSeedBread = input.toutNbPainGraine
         val nbNormalBread = input.toutNbPainSimple
         val nbSeedBread = input.toutNbPainGraine
 
