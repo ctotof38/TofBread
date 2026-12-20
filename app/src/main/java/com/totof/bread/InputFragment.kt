@@ -52,6 +52,9 @@ class InputFragment : Fragment(), InputInterface {
         binding.nbDemiPainsGraineMoule.setText(input.nbDemiPainGraineMoule.toString())
         binding.levainActuel.setText(input.levainActuel.toString())
 
+        val rowHeightDp = 75 // 95dp décale exactement de 2 lignes complètes pour afficher 5 valeurs
+        val offsetPx = (rowHeightDp * resources.displayMetrics.density).toInt()
+
         var currentFocusedView: View? = null
         val editTexts = listOf(
             binding.nbPainsSimple, binding.nbPainsGraine,
@@ -65,7 +68,8 @@ class InputFragment : Fragment(), InputInterface {
                 if (hasFocus) {
                     currentFocusedView = v
                     v.post {
-                        binding.scrollView.smoothScrollTo(0, v.top)
+                        val targetY = maxOf(0, v.top - offsetPx)
+                        binding.scrollView.smoothScrollTo(0, targetY)
                     }
                 } else {
                     if (currentFocusedView == v) {
@@ -86,7 +90,8 @@ class InputFragment : Fragment(), InputInterface {
             if (isImeVisible) {
                 currentFocusedView?.let { focused ->
                     focused.post {
-                        binding.scrollView.smoothScrollTo(0, focused.top)
+                        val targetY = maxOf(0, focused.top - offsetPx)
+                        binding.scrollView.smoothScrollTo(0, targetY)
                     }
                 }
             }
