@@ -71,8 +71,6 @@ class QuantityFragment : Fragment(), InputInterface {
                 it.resuPateADecouper.text = getValue(output.pateTotaleSimple + output.pateTotaleGraine)
                 it.resuPateTotaleSimple.text = getValue(output.pateTotaleSimple)
                 it.resuPateTotaleGraine.text = getValue(output.pateTotaleGraine)
-                it.resuPateSimple.text = getValue(output.pateSimple)
-                it.resuPateGraine.text = getValue(output.pateGraine)
             } catch (e: Exception) {
                 // handle exception
             }
